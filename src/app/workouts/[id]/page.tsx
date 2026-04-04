@@ -21,52 +21,114 @@ export default function WorkoutDetailPage() {
     );
   }
 
+  const totalSets = workout.entries.reduce((s, e) => s + (e.sets ?? 0), 0);
+  const totalReps = workout.entries.reduce((s, e) => s + (e.reps ?? 0), 0);
+  const totalVolume = workout.entries.reduce(
+    (s, e) => s + (e.sets ?? 0) * (e.reps ?? 0) * (e.weight ?? 0),
+    0
+  );
+
   return (
     <div>
-      <Link href="/workouts" className="text-sm text-gray-400 hover:text-white">
-        &larr; Back to workouts
+      {/* Back link */}
+      <Link
+        href="/workouts"
+        className="inline-flex items-center gap-1 text-sm font-medium text-green-400 hover:text-green-300"
+      >
+        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        Workouts
       </Link>
 
-      <div className="mt-4">
-        <h1 className="text-3xl font-bold text-white">{workout.name}</h1>
-        <p className="mt-1 text-gray-400">
-          {new Date(workout.date).toLocaleDateString("en-US", {
+      {/* Header */}
+      <div className="mt-3">
+        <h1 className="text-2xl font-bold text-white">{workout.name}</h1>
+        <p className="mt-1 text-sm text-gray-400">
+          {new Date(workout.date + "T00:00:00").toLocaleDateString("en-US", {
             weekday: "long",
             year: "numeric",
             month: "long",
             day: "numeric",
           })}
-          {" · "}
-          {workout.duration} min
         </p>
-        {workout.notes && <p className="mt-2 text-gray-300">{workout.notes}</p>}
+        {workout.notes && (
+          <p className="mt-2 text-sm text-gray-300">{workout.notes}</p>
+        )}
       </div>
 
+      {/* Summary stats */}
+      <div className="mt-6 grid grid-cols-4 gap-3">
+        <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
+          <p className="text-xs text-gray-500">Duration</p>
+          <p className="mt-1 text-xl font-bold text-white">{workout.duration}<span className="ml-1 text-xs font-normal text-gray-500">min</span></p>
+        </div>
+        <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
+          <p className="text-xs text-gray-500">Exercises</p>
+          <p className="mt-1 text-xl font-bold text-white">{workout.entries.length}</p>
+        </div>
+        <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
+          <p className="text-xs text-gray-500">Total Sets</p>
+          <p className="mt-1 text-xl font-bold text-green-400">{totalSets}</p>
+        </div>
+        {totalVolume > 0 && (
+          <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
+            <p className="text-xs text-gray-500">Volume</p>
+            <p className="mt-1 text-xl font-bold text-orange-400">{totalVolume.toLocaleString()}<span className="ml-1 text-xs font-normal text-gray-500">lb</span></p>
+          </div>
+        )}
+      </div>
+
+      {/* Exercise entries */}
       <div className="mt-8">
-        <h2 className="text-lg font-semibold text-white">Exercises</h2>
-        <div className="mt-4 divide-y divide-gray-800 rounded-xl border border-gray-800 bg-gray-900">
+        <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-gray-500">
+          Exercises
+        </h2>
+        <div className="divide-y divide-gray-800/60 rounded-xl border border-gray-800 bg-gray-900">
           {workout.entries.map((entry, i) => {
             const exercise = exercises.find((ex) => ex.slug === entry.exerciseSlug);
             return (
-              <div key={i} className="flex items-center justify-between p-4">
+              <Link
+                key={i}
+                href={`/exercises/${entry.exerciseSlug}`}
+                className="flex items-center justify-between px-4 py-3.5 transition-colors hover:bg-gray-800/40"
+              >
                 <div>
-                  <Link
-                    href={`/exercises/${entry.exerciseSlug}`}
-                    className="font-medium text-white hover:text-blue-400"
-                  >
-                    {exercise?.name ?? entry.exerciseSlug}
-                  </Link>
+                  <p className="font-medium text-white">{exercise?.name ?? entry.exerciseSlug}</p>
                   {entry.notes && (
-                    <p className="mt-0.5 text-sm text-gray-500">{entry.notes}</p>
+                    <p className="mt-0.5 text-xs text-gray-500">{entry.notes}</p>
                   )}
                 </div>
-                <div className="flex gap-4 text-sm text-gray-400">
-                  {entry.sets && <span>{entry.sets} sets</span>}
-                  {entry.reps && <span>{entry.reps} reps</span>}
-                  {entry.weight && <span>{entry.weight} lbs</span>}
-                  {entry.duration && <span>{entry.duration} min</span>}
+                <div className="flex items-center gap-5">
+                  {entry.sets != null && (
+                    <span className="text-sm">
+                      <span className="font-semibold text-green-400">{entry.sets}</span>
+                      <span className="ml-1 text-xs text-gray-500">sets</span>
+                    </span>
+                  )}
+                  {entry.reps != null && (
+                    <span className="text-sm">
+                      <span className="font-semibold text-green-400">{entry.reps}</span>
+                      <span className="ml-1 text-xs text-gray-500">rep</span>
+                    </span>
+                  )}
+                  {entry.weight != null && (
+                    <span className="text-sm">
+                      <span className="font-bold text-orange-400">{entry.weight}</span>
+                      <span className="ml-1 text-xs text-gray-500">lb</span>
+                    </span>
+                  )}
+                  {entry.duration != null && (
+                    <span className="text-sm">
+                      <span className="font-bold text-green-400">{entry.duration}</span>
+                      <span className="ml-1 text-xs text-gray-500">min</span>
+                    </span>
+                  )}
+                  <svg className="h-4 w-4 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
                 </div>
-              </div>
+              </Link>
             );
           })}
         </div>
