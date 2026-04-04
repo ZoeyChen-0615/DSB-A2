@@ -8,6 +8,7 @@ const links = [
   { href: "/workouts", label: "Workouts" },
   { href: "/exercises", label: "Exercises" },
   { href: "/progress", label: "Progress" },
+  { href: "/records", label: "Records" },
 ];
 
 export default function Navbar() {
