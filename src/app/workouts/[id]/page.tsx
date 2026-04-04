@@ -59,20 +59,20 @@ export default function WorkoutDetailPage() {
 
       {/* Summary stats */}
       <div className="mt-6 grid grid-cols-4 gap-3">
-        <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
+        <div className="card-glass rounded-xl border border-white/5 p-4">
           <p className="text-xs text-gray-500">Duration</p>
           <p className="mt-1 text-xl font-bold text-white">{workout.duration}<span className="ml-1 text-xs font-normal text-gray-500">min</span></p>
         </div>
-        <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
+        <div className="card-glass rounded-xl border border-white/5 p-4">
           <p className="text-xs text-gray-500">Exercises</p>
           <p className="mt-1 text-xl font-bold text-white">{workout.entries.length}</p>
         </div>
-        <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
+        <div className="card-glass rounded-xl border border-white/5 p-4">
           <p className="text-xs text-gray-500">Total Sets</p>
           <p className="mt-1 text-xl font-bold text-green-400">{totalSets}</p>
         </div>
         {totalVolume > 0 && (
-          <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
+          <div className="card-glass rounded-xl border border-white/5 p-4">
             <p className="text-xs text-gray-500">Volume</p>
             <p className="mt-1 text-xl font-bold text-orange-400">{totalVolume.toLocaleString()}<span className="ml-1 text-xs font-normal text-gray-500">lb</span></p>
           </div>
@@ -84,7 +84,7 @@ export default function WorkoutDetailPage() {
         <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-gray-500">
           Exercises
         </h2>
-        <div className="divide-y divide-gray-800/60 rounded-xl border border-gray-800 bg-gray-900">
+        <div className="divide-y divide-gray-800/60 card-glass rounded-xl border border-white/5">
           {workout.entries.map((entry, i) => {
             const exercise = exercises.find((ex) => ex.slug === entry.exerciseSlug);
             return (

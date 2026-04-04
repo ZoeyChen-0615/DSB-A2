@@ -30,6 +30,11 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
+        {/* Ambient background */}
+        <div className="bg-ambient" />
+        <div className="bg-ambient-accent" />
+        <div className="bg-noise" />
+
         <WorkoutProvider>
           <Navbar />
           <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-8">

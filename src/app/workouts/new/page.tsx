@@ -75,7 +75,7 @@ export default function NewWorkoutPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Morning Push Day"
-              className="mt-1 w-full rounded-lg border border-gray-700 bg-gray-900 px-4 py-2.5 text-white placeholder-gray-500 focus:border-blue-500 focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2.5 text-white placeholder-gray-500 focus:border-blue-500 focus:outline-none"
             />
           </div>
           <div>
@@ -85,7 +85,7 @@ export default function NewWorkoutPage() {
               required
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-gray-700 bg-gray-900 px-4 py-2.5 text-white focus:border-blue-500 focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2.5 text-white focus:border-blue-500 focus:outline-none"
             />
           </div>
         </div>
@@ -102,7 +102,7 @@ export default function NewWorkoutPage() {
               value={duration}
               onChange={(e) => setDuration(e.target.value)}
               placeholder="45"
-              className="mt-1 w-full rounded-lg border border-gray-700 bg-gray-900 px-4 py-2.5 text-white placeholder-gray-500 focus:border-blue-500 focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2.5 text-white placeholder-gray-500 focus:border-blue-500 focus:outline-none"
             />
           </div>
           <div>
@@ -114,7 +114,7 @@ export default function NewWorkoutPage() {
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="How did it feel?"
-              className="mt-1 w-full rounded-lg border border-gray-700 bg-gray-900 px-4 py-2.5 text-white placeholder-gray-500 focus:border-blue-500 focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2.5 text-white placeholder-gray-500 focus:border-blue-500 focus:outline-none"
             />
           </div>
         </div>
@@ -126,14 +126,14 @@ export default function NewWorkoutPage() {
             {entries.map((entry, i) => (
               <div
                 key={i}
-                className="rounded-xl border border-gray-800 bg-gray-900 p-4"
+                className="card-glass rounded-xl border border-white/5 p-4"
               >
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-6">
                   <div className="col-span-2">
                     <select
                       value={entry.exerciseSlug}
                       onChange={(e) => updateEntry(i, "exerciseSlug", e.target.value)}
-                      className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+                      className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
                     >
                       {exercises.map((ex) => (
                         <option key={ex.slug} value={ex.slug}>
@@ -148,7 +148,7 @@ export default function NewWorkoutPage() {
                     placeholder="Sets"
                     value={entry.sets ?? ""}
                     onChange={(e) => updateEntry(i, "sets", e.target.value)}
-                    className="rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-blue-500 focus:outline-none"
+                    className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-blue-500 focus:outline-none"
                   />
                   <input
                     type="number"
@@ -156,7 +156,7 @@ export default function NewWorkoutPage() {
                     placeholder="Reps"
                     value={entry.reps ?? ""}
                     onChange={(e) => updateEntry(i, "reps", e.target.value)}
-                    className="rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-blue-500 focus:outline-none"
+                    className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-blue-500 focus:outline-none"
                   />
                   <input
                     type="number"
@@ -164,13 +164,13 @@ export default function NewWorkoutPage() {
                     placeholder="Weight"
                     value={entry.weight ?? ""}
                     onChange={(e) => updateEntry(i, "weight", e.target.value)}
-                    className="rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-blue-500 focus:outline-none"
+                    className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-blue-500 focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => removeEntry(i)}
                     disabled={entries.length <= 1}
-                    className="rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-red-400 transition-colors hover:bg-red-900/20 disabled:opacity-30"
+                    className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-red-400 transition-colors hover:bg-red-900/20 disabled:opacity-30"
                   >
                     Remove
                   </button>

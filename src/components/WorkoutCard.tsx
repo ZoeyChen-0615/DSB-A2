@@ -10,7 +10,7 @@ export default function WorkoutCard({ workout }: { workout: Workout }) {
   return (
     <Link
       href={`/workouts/${workout.id}`}
-      className="block rounded-xl border border-gray-800 bg-gray-900 p-5 transition-colors hover:border-gray-700"
+      className="card-glass block rounded-xl border border-white/5 p-5 transition-colors hover:border-white/10"
     >
       <div className="flex items-start justify-between">
         <div>

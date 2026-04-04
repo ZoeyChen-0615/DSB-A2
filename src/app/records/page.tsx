@@ -118,7 +118,7 @@ export default function RecordsPage() {
           Heaviest Lifts
         </h2>
         {allPRs.length > 0 ? (
-          <div className="divide-y divide-gray-800/60 rounded-xl border border-gray-800 bg-gray-900">
+          <div className="divide-y divide-gray-800/60 card-glass rounded-xl border border-white/5">
             {allPRs.map((pr, i) => {
               const ex = exercises.find((e) => e.slug === pr.exerciseSlug);
               return (
@@ -178,7 +178,7 @@ export default function RecordsPage() {
             })}
           </div>
         ) : (
-          <div className="rounded-xl border border-gray-800 bg-gray-900 p-12 text-center">
+          <div className="card-glass rounded-xl border border-white/5 p-12 text-center">
             <p className="text-gray-500">
               No records yet. Log some weighted exercises!
             </p>
@@ -192,7 +192,7 @@ export default function RecordsPage() {
           <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-gray-500">
             Most Total Volume
           </h2>
-          <div className="divide-y divide-gray-800/60 rounded-xl border border-gray-800 bg-gray-900">
+          <div className="divide-y divide-gray-800/60 card-glass rounded-xl border border-white/5">
             {topVolume.map(([slug, volume], i) => {
               const ex = exercises.find((e) => e.slug === slug);
               const maxVol = topVolume[0][1];

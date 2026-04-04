@@ -103,7 +103,7 @@ export default function ProgressPage() {
       <p className="mt-1 text-gray-400">Track your trends and personal records</p>
 
       {/* Weekly volume bar chart */}
-      <div className="mt-8 rounded-xl border border-gray-800 bg-gray-900 p-6">
+      <div className="mt-8 card-glass rounded-xl border border-white/5 p-6">
         <h2 className="text-sm font-medium text-gray-400">Weekly Volume (Last 4 Weeks)</h2>
         <div className="mt-5 flex items-end gap-3">
           {weeklyData.map((week, i) => (
@@ -126,7 +126,7 @@ export default function ProgressPage() {
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Category breakdown */}
-        <div className="rounded-xl border border-gray-800 bg-gray-900 p-6">
+        <div className="card-glass rounded-xl border border-white/5 p-6">
           <h2 className="text-sm font-medium text-gray-400">Time by Category</h2>
           <div className="mt-5 space-y-3">
             {sortedCategories.map(([cat, minutes]) => (
@@ -147,7 +147,7 @@ export default function ProgressPage() {
         </div>
 
         {/* Most-used exercises */}
-        <div className="rounded-xl border border-gray-800 bg-gray-900 p-6">
+        <div className="card-glass rounded-xl border border-white/5 p-6">
           <h2 className="text-sm font-medium text-gray-400">Most-Used Exercises</h2>
           <div className="mt-5 space-y-3">
             {topExercises.map(([slug, count]) => {
@@ -175,7 +175,7 @@ export default function ProgressPage() {
 
       {/* Personal Records */}
       {personalRecords.length > 0 && (
-        <div className="mt-6 rounded-xl border border-gray-800 bg-gray-900 p-6">
+        <div className="mt-6 card-glass rounded-xl border border-white/5 p-6">
           <h2 className="text-sm font-medium text-gray-400">Personal Records</h2>
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {personalRecords.map(([slug, pr]) => {

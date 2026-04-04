@@ -30,7 +30,7 @@ export default function WorkoutsPage() {
         {sorted.length > 0 ? (
           sorted.map((w) => <WorkoutCard key={w.id} workout={w} />)
         ) : (
-          <div className="rounded-xl border border-gray-800 bg-gray-900 p-12 text-center">
+          <div className="card-glass rounded-xl border border-white/5 p-12 text-center">
             <p className="text-gray-500">No workouts yet.</p>
             <Link
               href="/workouts/new"

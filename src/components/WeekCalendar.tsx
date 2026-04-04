@@ -55,7 +55,7 @@ export default function WeekCalendar({ workouts }: { workouts: Workout[] }) {
   const isCurrentWeek = weekOffset === 0;
 
   return (
-    <div className="rounded-xl border border-gray-800 bg-gray-900 p-6">
+    <div className="card-glass rounded-xl border border-white/5 p-6">
       {/* Header with navigation */}
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-medium text-gray-400">Workout Calendar</h3>

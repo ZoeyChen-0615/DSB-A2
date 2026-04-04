@@ -110,7 +110,7 @@ export default function ExerciseDetailPage() {
 
       {/* Compared to Previous — only show if at least 2 sessions */}
       {history.length >= 2 && (
-        <div className="mt-6 rounded-xl border border-gray-800 bg-gray-900 p-5">
+        <div className="mt-6 card-glass rounded-xl border border-white/5 p-5">
           <div className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gray-400">
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
@@ -149,16 +149,16 @@ export default function ExerciseDetailPage() {
       {/* Quick stats row for exercises with fewer than 2 sessions */}
       {history.length > 0 && history.length < 2 && (
         <div className="mt-6 grid grid-cols-3 gap-3">
-          <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
+          <div className="card-glass rounded-xl border border-white/5 p-4">
             <p className="text-xs text-gray-500">Sessions</p>
             <p className="mt-1 text-xl font-bold text-white">{history.length}</p>
           </div>
-          <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
+          <div className="card-glass rounded-xl border border-white/5 p-4">
             <p className="text-xs text-gray-500">Total Sets</p>
             <p className="mt-1 text-xl font-bold text-white">{totalSets}</p>
           </div>
           {maxWeight > 0 && (
-            <div className="rounded-xl border border-gray-800 bg-gray-900 p-4">
+            <div className="card-glass rounded-xl border border-white/5 p-4">
               <p className="text-xs text-gray-500">Best</p>
               <p className="mt-1 text-xl font-bold text-orange-400">{maxWeight} lb</p>
             </div>
@@ -179,7 +179,7 @@ export default function ExerciseDetailPage() {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
               </svg>
             </div>
-            <div className="divide-y divide-gray-800/60 rounded-xl border border-gray-800 bg-gray-900">
+            <div className="divide-y divide-gray-800/60 card-glass rounded-xl border border-white/5">
               {grouped[date].map((h, i) => (
                 <Link
                   key={`${h.workout.id}-${i}`}
@@ -223,7 +223,7 @@ export default function ExerciseDetailPage() {
         ))}
 
         {history.length === 0 && (
-          <div className="rounded-xl border border-gray-800 bg-gray-900 p-12 text-center">
+          <div className="card-glass rounded-xl border border-white/5 p-12 text-center">
             <p className="text-gray-500">No history yet. Log a workout with this exercise!</p>
           </div>
         )}
