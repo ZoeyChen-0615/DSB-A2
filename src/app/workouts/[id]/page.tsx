@@ -2,6 +2,7 @@
 
 import { useWorkouts } from "@/context/WorkoutContext";
 import { exercises } from "@/lib/seedData";
+import PageBackground from "@/components/PageBackground";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 
@@ -30,6 +31,7 @@ export default function WorkoutDetailPage() {
 
   return (
     <div>
+      <PageBackground src="/bg/workouts.jpg" />
       {/* Back link */}
       <Link
         href="/workouts"

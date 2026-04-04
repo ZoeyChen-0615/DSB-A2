@@ -2,6 +2,7 @@
 
 import { useWorkouts } from "@/context/WorkoutContext";
 import WorkoutCard from "@/components/WorkoutCard";
+import PageBackground from "@/components/PageBackground";
 import Link from "next/link";
 
 export default function WorkoutsPage() {
@@ -13,6 +14,7 @@ export default function WorkoutsPage() {
 
   return (
     <div>
+      <PageBackground src="/bg/workouts.jpg" />
       <div className="flex items-end justify-between">
         <div>
           <h1 className="text-3xl font-bold text-white">Workouts</h1>

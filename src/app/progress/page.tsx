@@ -2,6 +2,7 @@
 
 import { useWorkouts } from "@/context/WorkoutContext";
 import { exercises } from "@/lib/seedData";
+import PageBackground from "@/components/PageBackground";
 
 export default function ProgressPage() {
   const { workouts } = useWorkouts();
@@ -99,6 +100,7 @@ export default function ProgressPage() {
 
   return (
     <div>
+      <PageBackground src="/bg/progress.jpg" />
       <h1 className="text-3xl font-bold text-white">Progress</h1>
       <p className="mt-1 text-gray-400">Track your trends and personal records</p>
 

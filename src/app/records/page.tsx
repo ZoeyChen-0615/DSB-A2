@@ -2,6 +2,7 @@
 
 import { useWorkouts } from "@/context/WorkoutContext";
 import { exercises } from "@/lib/seedData";
+import PageBackground from "@/components/PageBackground";
 import Link from "next/link";
 
 type PR = {
@@ -67,6 +68,7 @@ export default function RecordsPage() {
 
   return (
     <div>
+      <PageBackground src="/bg/records.jpg" />
       <h1 className="text-3xl font-bold text-white">Personal Records</h1>
       <p className="mt-1 text-gray-400">Your all-time bests</p>
 

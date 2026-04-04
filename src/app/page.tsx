@@ -4,6 +4,7 @@ import { useWorkouts } from "@/context/WorkoutContext";
 import StatCard from "@/components/StatCard";
 import WorkoutCard from "@/components/WorkoutCard";
 import WeekCalendar from "@/components/WeekCalendar";
+import PageBackground from "@/components/PageBackground";
 import Link from "next/link";
 
 export default function Dashboard() {
@@ -34,6 +35,7 @@ export default function Dashboard() {
 
   return (
     <div>
+      <PageBackground src="/bg/dashboard.jpg" />
       <div className="flex items-end justify-between">
         <div>
           <h1 className="text-3xl font-bold text-white">Dashboard</h1>

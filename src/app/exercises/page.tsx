@@ -4,6 +4,7 @@ import { useState } from "react";
 import { exercises } from "@/lib/seedData";
 import ExerciseCard from "@/components/ExerciseCard";
 import CategoryFilter from "@/components/CategoryFilter";
+import PageBackground from "@/components/PageBackground";
 
 export default function ExercisesPage() {
   const [category, setCategory] = useState("All");
@@ -15,6 +16,7 @@ export default function ExercisesPage() {
 
   return (
     <div>
+      <PageBackground src="/bg/exercises.jpg" />
       <h1 className="text-3xl font-bold text-white">Exercise Library</h1>
       <p className="mt-1 text-gray-400">{exercises.length} exercises available</p>
 

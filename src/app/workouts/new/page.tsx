@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useWorkouts } from "@/context/WorkoutContext";
 import { exercises } from "@/lib/seedData";
 import { WorkoutEntry } from "@/lib/types";
+import PageBackground from "@/components/PageBackground";
 
 function EmptyEntry(): WorkoutEntry {
   return { exerciseSlug: exercises[0].slug };
@@ -59,6 +60,7 @@ export default function NewWorkoutPage() {
 
   return (
     <div>
+      <PageBackground src="/bg/workouts.jpg" />
       <h1 className="text-3xl font-bold text-white">Log Workout</h1>
       <p className="mt-1 text-gray-400">Record your session</p>
 
