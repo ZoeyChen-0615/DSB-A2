@@ -32,7 +32,7 @@ body {
   position: absolute;
   border-radius: 50%;
   filter: blur(120px);
-  opacity: 0.15;
+  opacity: 0.08;
 }
 
 .bg-ambient::before {
@@ -63,7 +63,7 @@ body {
   border-radius: 50%;
   background: radial-gradient(circle, #06b6d4 0%, transparent 70%);
   filter: blur(120px);
-  opacity: 0.1;
+  opacity: 0.05;
   top: 40%;
   left: 30%;
   animation: float-slow 22s ease-in-out infinite alternate;
